@@ -53,6 +53,8 @@ REGIONS: dict[str, tuple[str, ...]] = {
 # GitHub's runners are abroad: sites that answer only Ukrainian connections are left to the phone.
 ABROAD = os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("UKRAINE_NETWORK") != "1"
 
+NOT_APPLIED = "Графіки погодинних відключень зараз не застосовуються."
+
 ON, OFF, MAYBE = 0, 1, 2
 HOUR = {(ON, ON): "yes", (OFF, OFF): "no", (OFF, ON): "first", (ON, OFF): "second",
         (MAYBE, ON): "mfirst", (ON, MAYBE): "msecond", (MAYBE, MAYBE): "maybe",
@@ -101,7 +103,7 @@ async def read_operator(session, op_id: str):
             got = await src.fetch(Fetcher(session, src.hosts, user_agent=USER_AGENT), now_kyiv())
             return got, op
         except NotApplied:
-            return {}, op
+            return "not-applied", op
         except Exception as err:  # noqa: BLE001 - try the next source
             errors.append(f"{src.name}: {type(err).__name__}: {err}"[:300])
     return None, "; ".join(errors) or "no sources"
@@ -118,8 +120,15 @@ def build(region: str, results, previous: dict | None) -> dict:
     data: dict[str, dict] = {}
     notes: list[str] = []
     update = None
+    image = None
     today = now_kyiv().date()
+    groups_all: list[str] = []
+    for _, op in ok:
+        groups_all += [group_key(g) for g in op.groups if group_key(g) not in groups_all]
     for schedules, op in ok:
+        if schedules == "not-applied":
+            notes.append(NOT_APPLIED)
+            continue
         for day, sch in sorted(schedules.items()):
             if day < today - timedelta(days=1) or day > today + timedelta(days=2):
                 continue
@@ -131,6 +140,8 @@ def build(region: str, results, previous: dict | None) -> dict:
                 if text == EMERGENCY and day == today:
                     notes.append(EMERGENCY)
             notes += [n for n in sch.notes if day == today]
+            if day == today and sch.image_url and not sch.groups:
+                image = sch.image_url
             if day == today and sch.updated_at:
                 update = sch.updated_at.astimezone(KYIV).strftime("%d.%m.%Y %H:%M")
     data = {k: v for k, v in data.items() if v}
@@ -140,6 +151,8 @@ def build(region: str, results, previous: dict | None) -> dict:
         "lastUpdated": now.isoformat().replace("+00:00", "Z"),
         "fact": {"data": data, "today": int(midnight(today).timestamp()), **({"update": update} if update else {})},
         "lastUpdateStatus": {"ok": True, "at": now.isoformat().replace("+00:00", "Z")},
+        "groups": groups_all,
+        **({"image": image} if image else {}),
         "source": "ua_outages (github.com/fastiuk/ukraine-energy-monitor, MIT)",
     }
     if attention:
