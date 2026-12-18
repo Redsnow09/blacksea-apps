@@ -46,9 +46,8 @@ REGIONS: dict[str, tuple[str, ...]] = {
     "volyn": ("volyn-oe",),
     "zakarpattia": ("zakarpattia-oe",),
     "zhytomyr": ("zhytomyr-oe",),
-    "chernivtsi": ("chernivtsi-oe",),
-    "zaporizhzhia": ("zaporizhzhia-oe",),
 }
+# Chernivtsi and Zaporizhzhia: their sites answer only Ukrainian connections, so the app reads them on the phone.
 
 # GitHub's runners are abroad: sites that answer only Ukrainian connections are left to the phone.
 ABROAD = os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("UKRAINE_NETWORK") != "1"
