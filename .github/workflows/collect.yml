@@ -5,7 +5,8 @@ name: Collect outage schedules
 # https://raw.githubusercontent.com/Redsnow09/blacksea-apps/data/regions/<region>.json
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # a fallback: GitHub starts scheduled runs hours late; collector/trigger/worker.js starts this workflow on time
+    - cron: "4,14,24,34,44,54 * * * *"
   workflow_dispatch:
 
 permissions:
