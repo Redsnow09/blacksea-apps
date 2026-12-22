@@ -26,9 +26,9 @@ ul{padding-left:22px}
 <!-- ===================== УКРАЇНСЬКА ===================== -->
 <section id="uk" lang="uk">
 <h1>Політика конфіденційності застосунку «Лампочка»</h1>
-<div class="meta">Розробник: Black Sea Apps · Набирає чинності: 19 грудня 2026 р.</div>
+<div class="meta">Розробник: Black Sea Apps · Набирає чинності: 19 грудня 2026 р. · Оновлено: 22 грудня 2026 р.</div>
 
-<div class="box"><b>Коротко:</b> застосунок не має реєстрації, не визначає ваше місцезнаходження, не показує рекламу і не збирає аналітику. Ваші адреси та налаштування зберігаються лише на вашому телефоні. Ми отримуємо дані тільки тоді, коли ви самі надсилаєте відгук.</div>
+<div class="box"><b>Коротко:</b> застосунок не має реєстрації, не визначає ваше місцезнаходження, не показує рекламу і не збирає аналітику. Ваші адреси та налаштування зберігаються лише на вашому телефоні. Ми отримуємо дані тільки тоді, коли ви самі надсилаєте відгук або відповідаєте в опитуванні «Чи є світло?».</div>
 
 <h2>1. Що зберігається на вашому пристрої</h2>
 <ul>
@@ -39,7 +39,7 @@ ul{padding-left:22px}
 <p>Ці дані нікуди не передаються і видаляються разом із застосунком або через «Налаштування → Застосунки → Лампочка → Очистити дані».</p>
 
 <h2>2. Звідки застосунок отримує графіки</h2>
-<p>Застосунок завантажує публічні графіки відключень з GitHub (raw.githubusercontent.com): із відкритого проєкту outage-data-ua та з нашого власного архіву графіків, який збирає відкрита бібліотека ua_outages. Для Чернівецької та Запорізької областей графік читається безпосередньо з офіційних сайтів операторів (oblenergo.cv.ua, zoe.com.ua). Під час такого запиту сервер, як і будь-який вебсервер, бачить IP-адресу вашого пристрою та область, графік якої запитано; ваші адреси, назви місць і номер черги при цьому не передаються. Обробку даних GitHub регулює <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">політика конфіденційності GitHub</a>.</p>
+<p>Застосунок завантажує публічні графіки відключень з GitHub (raw.githubusercontent.com): із відкритого проєкту outage-data-ua та з нашого власного архіву графіків, який збирає відкрита бібліотека ua_outages. Для Чернівецької та Запорізької областей графік читається безпосередньо з офіційних сайтів операторів (oblenergo.cv.ua, zoe.com.ua). Під час такого запиту сервер, як і будь-який вебсервер, бачить IP-адресу вашого пристрою та область, графік якої запитано; ваші адреси, назви місць і номер черги при цьому не передаються. Якщо GitHub недоступний, застосунок бере ті самі графіки через наш резервний сервер lampochka-poll.blackseaapps.workers.dev (Cloudflare). Якщо наш архів запізнюється, телефон сам зчитує графік з офіційного сайту обленерго вашої області. Контакти обленерго застосунок оновлює з нашого сайту redsnow09.github.io. Ці сервери бачать IP-адресу пристрою та область, але не ваші адреси й назви місць. Обробку даних GitHub регулює <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">політика конфіденційності GitHub</a>.</p>
 
 <h2>3. Пошук черги за адресою та контакти оператора</h2>
 <p>Якщо ви натискаєте «Знайти чергу за адресою», у застосунку відкривається офіційний сайт вашого оператора (ДТЕК або обленерго). Усе, що ви вводите на цьому сайті, обробляє сам оператор відповідно до своєї політики. Застосунок лише зчитує з відкритої сторінки номер черги, щоб підставити його у ваші налаштування.</p>
@@ -55,7 +55,10 @@ ul{padding-left:22px}
 </ol>
 <p><b>Що видаляється:</b> увесь відгук — оцінка, текст, контакт і технічні дані телефона. <b>Скільки зберігаємо:</b> без запиту — не довше 12 місяців, потім видаляємо. Інших ваших даних у нас немає.</p>
 
-<h2>5. Дозволи</h2>
+<h2>5. Опитування «Чи є світло?»</h2>
+<p>Якщо ви відповідаєте в опитуванні, ми отримуємо: відповідь (так або ні), область, чергу, час відключення, про яке йдеться, населений пункт, якщо ви його обрали, і випадковий номер, який застосунок створює сам. Цей номер не пов’язаний з вашим обліковим записом Google чи телефоном і зберігається на сервері лише в зашифрованому вигляді (хеш). Відповіді зберігаються не довше 26 годин і видаляються автоматично. Інші люди бачать лише загальні підсумки, без окремих відповідей. Відповідь можна відкликати в застосунку; «Очистити дані» застосунку створює новий випадковий номер. Відповіді обробляє Cloudflare відповідно до своєї <a href="https://www.cloudflare.com/privacypolicy/">політики конфіденційності</a>. Ми не продаємо і не передаємо їх третім особам.</p>
+
+<h2>6. Дозволи</h2>
 <ul>
 <li><b>Інтернет і стан мережі</b> — щоб завантажувати графіки.</li>
 <li><b>Сповіщення</b> — щоб попереджати про відключення та зміни графіка.</li>
@@ -63,25 +66,25 @@ ul{padding-left:22px}
 </ul>
 <p>Застосунок не запитує доступ до місцезнаходження, камери, мікрофона, контактів чи файлів.</p>
 
-<h2>6. Реклама й аналітика</h2>
+<h2>7. Реклама й аналітика</h2>
 <p>Зараз застосунок не показує рекламу і не використовує аналітику чи сторонні трекери. Якщо це зміниться, ми оновимо цю політику до випуску відповідної версії.</p>
 
-<h2>7. Діти</h2>
+<h2>8. Діти</h2>
 <p>Застосунок не призначений спеціально для дітей і свідомо не збирає їхні персональні дані.</p>
 
-<h2>8. Застереження</h2>
+<h2>9. Застереження</h2>
 <p>«Лампочка» — неофіційний застосунок, не пов’язаний з ДТЕК, обленерго чи іншими операторами. Графіки можуть запізнюватися або відрізнятися від реального стану; перед важливими рішеннями перевіряйте інформацію на офіційному сайті оператора.</p>
 
-<h2>9. Зміни та контакти</h2>
+<h2>10. Зміни та контакти</h2>
 <p>Про зміни цієї політики ми повідомлятимемо на цій сторінці, змінюючи дату вгорі. Питання та запити щодо даних: <a href="mailto:rvparmy2024@gmail.com">rvparmy2024@gmail.com</a>.</p>
 </section>
 
 <!-- ===================== РУССКИЙ ===================== -->
 <section id="ru" lang="ru">
 <h1>Политика конфиденциальности приложения «Лампочка»</h1>
-<div class="meta">Разработчик: Black Sea Apps · Вступает в силу: 19 декабря 2026 г.</div>
+<div class="meta">Разработчик: Black Sea Apps · Вступает в силу: 19 декабря 2026 г. · Обновлено: 22 декабря 2026 г.</div>
 
-<div class="box"><b>Коротко:</b> в приложении нет регистрации, оно не определяет ваше местоположение, не показывает рекламу и не собирает аналитику. Ваши адреса и настройки хранятся только на вашем телефоне. Мы получаем данные только когда вы сами отправляете отзыв.</div>
+<div class="box"><b>Коротко:</b> в приложении нет регистрации, оно не определяет ваше местоположение, не показывает рекламу и не собирает аналитику. Ваши адреса и настройки хранятся только на вашем телефоне. Мы получаем данные, только когда вы сами отправляете отзыв или отвечаете в опросе «Есть ли свет?».</div>
 
 <h2>1. Что хранится на вашем устройстве</h2>
 <ul>
@@ -92,7 +95,7 @@ ul{padding-left:22px}
 <p>Эти данные никуда не передаются и удаляются вместе с приложением или через «Настройки → Приложения → Лампочка → Очистить данные».</p>
 
 <h2>2. Откуда приложение получает графики</h2>
-<p>Приложение загружает публичные графики отключений с GitHub (raw.githubusercontent.com): из открытого проекта outage-data-ua и из нашего собственного архива графиков, который собирает открытая библиотека ua_outages. Для Черновицкой и Запорожской областей график читается напрямую с официальных сайтов операторов (oblenergo.cv.ua, zoe.com.ua). При таком запросе сервер, как и любой веб-сервер, видит IP-адрес вашего устройства и область, график которой запрошен; ваши адреса, названия мест и номер очереди не передаются. Обработку данных GitHub регулирует <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">политика конфиденциальности GitHub</a>.</p>
+<p>Приложение загружает публичные графики отключений с GitHub (raw.githubusercontent.com): из открытого проекта outage-data-ua и из нашего собственного архива графиков, который собирает открытая библиотека ua_outages. Для Черновицкой и Запорожской областей график читается напрямую с официальных сайтов операторов (oblenergo.cv.ua, zoe.com.ua). При таком запросе сервер, как и любой веб-сервер, видит IP-адрес вашего устройства и область, график которой запрошен; ваши адреса, названия мест и номер очереди не передаются. Если GitHub недоступен, приложение берёт те же графики через наш запасной сервер lampochka-poll.blackseaapps.workers.dev (Cloudflare). Если наш архив запаздывает, телефон сам читает график с официального сайта облэнерго вашей области. Контакты облэнерго приложение обновляет с нашего сайта redsnow09.github.io. Эти серверы видят IP-адрес устройства и область, но не ваши адреса и названия мест. Обработку данных GitHub регулирует <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">политика конфиденциальности GitHub</a>.</p>
 
 <h2>3. Поиск очереди по адресу и контакты оператора</h2>
 <p>Если вы нажимаете «Найти очередь по адресу», в приложении открывается официальный сайт вашего оператора (ДТЭК или облэнерго). Всё, что вы вводите на этом сайте, обрабатывает сам оператор по своей политике. Приложение лишь считывает с открытой страницы номер очереди, чтобы подставить его в ваши настройки.</p>
@@ -108,7 +111,10 @@ ul{padding-left:22px}
 </ol>
 <p><b>Что удаляется:</b> весь отзыв — оценка, текст, контакт и технические данные телефона. <b>Сколько храним:</b> без запроса — не дольше 12 месяцев, затем удаляем. Других ваших данных у нас нет.</p>
 
-<h2>5. Разрешения</h2>
+<h2>5. Опрос «Есть ли свет?»</h2>
+<p>Если вы отвечаете в опросе, мы получаем: ответ (да или нет), область, очередь, время отключения, о котором опрос, населённый пункт, если вы его выбрали, и случайный номер, который приложение создаёт само. Этот номер не связан с вашим аккаунтом Google или телефоном и хранится на сервере только в зашифрованном виде (хеш). Ответы хранятся не больше 26 часов и удаляются автоматически. Другие люди видят только общие суммы, без отдельных ответов. Ответ можно отозвать в приложении; «Очистить данные» приложения создаёт новый случайный номер. Ответы обрабатывает Cloudflare в соответствии со своей <a href="https://www.cloudflare.com/privacypolicy/">политикой конфиденциальности</a>. Мы не продаём и не передаём их третьим лицам.</p>
+
+<h2>6. Разрешения</h2>
 <ul>
 <li><b>Интернет и состояние сети</b> — чтобы загружать графики.</li>
 <li><b>Уведомления</b> — чтобы предупреждать об отключениях и изменениях графика.</li>
@@ -116,25 +122,25 @@ ul{padding-left:22px}
 </ul>
 <p>Приложение не запрашивает доступ к местоположению, камере, микрофону, контактам или файлам.</p>
 
-<h2>6. Реклама и аналитика</h2>
+<h2>7. Реклама и аналитика</h2>
 <p>Сейчас приложение не показывает рекламу и не использует аналитику или сторонние трекеры. Если это изменится, мы обновим эту политику до выхода соответствующей версии.</p>
 
-<h2>7. Дети</h2>
+<h2>8. Дети</h2>
 <p>Приложение не предназначено специально для детей и сознательно не собирает их персональные данные.</p>
 
-<h2>8. Оговорка</h2>
+<h2>9. Оговорка</h2>
 <p>«Лампочка» — неофициальное приложение, не связанное с ДТЭК, облэнерго и другими операторами. Графики могут запаздывать или отличаться от реального состояния; перед важными решениями проверяйте информацию на официальном сайте оператора.</p>
 
-<h2>9. Изменения и контакты</h2>
+<h2>10. Изменения и контакты</h2>
 <p>Об изменениях этой политики мы сообщим на этой странице, обновив дату вверху. Вопросы и запросы по данным: <a href="mailto:rvparmy2024@gmail.com">rvparmy2024@gmail.com</a>.</p>
 </section>
 
 <!-- ===================== ENGLISH ===================== -->
 <section id="en" lang="en">
 <h1>Privacy Policy — “Lampochka” (Лампочка)</h1>
-<div class="meta">Developer: Black Sea Apps · Effective: 19 December 2026</div>
+<div class="meta">Developer: Black Sea Apps · Effective: 19 December 2026 · Updated: 22 December 2026</div>
 
-<div class="box"><b>In short:</b> the app has no sign-up, does not use your location, shows no ads and collects no analytics. Your addresses and settings stay on your phone. We receive data only when you choose to send feedback.</div>
+<div class="box"><b>In short:</b> the app has no sign-up, does not use your location, shows no ads and collects no analytics. Your addresses and settings stay on your phone. We receive data only when you choose to send feedback or answer the “Is the power on?” poll.</div>
 
 <h2>1. What is stored on your device</h2>
 <ul>
@@ -145,7 +151,7 @@ ul{padding-left:22px}
 <p>This data is never sent anywhere and is removed when you uninstall the app or clear its data in Android settings.</p>
 
 <h2>2. Where schedules come from</h2>
-<p>The app downloads public outage schedules from GitHub (raw.githubusercontent.com): from the open-source project outage-data-ua and from our own schedule archive, collected with the open-source library ua_outages. For the Chernivtsi and Zaporizhzhia regions the schedule is read directly from the operators’ official websites (oblenergo.cv.ua, zoe.com.ua). Like any web server, the server sees your device’s IP address and which region’s schedule is requested; your addresses, place names and group are not sent. GitHub’s processing is governed by the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+<p>The app downloads public outage schedules from GitHub (raw.githubusercontent.com): from the open-source project outage-data-ua and from our own schedule archive, collected with the open-source library ua_outages. For the Chernivtsi and Zaporizhzhia regions the schedule is read directly from the operators’ official websites (oblenergo.cv.ua, zoe.com.ua). Like any web server, the server sees your device’s IP address and which region’s schedule is requested; your addresses, place names and group are not sent. If GitHub cannot be reached, the app gets the same schedules through our backup server lampochka-poll.blackseaapps.workers.dev (Cloudflare). If our archive is late, the phone reads the schedule directly from your region’s operator’s official website. The app updates the operators’ contacts from our website redsnow09.github.io. These servers see your device’s IP address and the region, but not your addresses or place names. GitHub’s processing is governed by the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
 
 <h2>3. Finding your group and contacting the operator</h2>
 <p>If you tap “Find group by address”, the official website of your grid operator (DTEK or the regional company) opens inside the app. Anything you enter there is processed by the operator under its own policy. The app only reads the group number shown on that page to fill in your settings.</p>
@@ -161,7 +167,10 @@ ul{padding-left:22px}
 </ol>
 <p><b>What is deleted:</b> the whole entry — rating, message, contact and phone details. <b>How long we keep it:</b> without a request, no longer than 12 months, then it is deleted. We hold no other data about you.</p>
 
-<h2>5. Permissions</h2>
+<h2>5. The “Is the power on?” poll</h2>
+<p>If you answer the poll, we receive: your answer (yes or no), the region, the group, the outage time it is about, the settlement if you chose one, and a random number the app creates itself. This number is not linked to your Google account or phone and is stored on the server only in hashed form. Answers are kept for no longer than 26 hours and are deleted automatically. Other people see only totals, never individual answers. You can withdraw your answer in the app; “Clear data” for the app creates a new random number. Answers are processed by Cloudflare under its <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>. We do not sell them or share them with third parties.</p>
+
+<h2>6. Permissions</h2>
 <ul>
 <li><b>Internet and network state</b> — to download schedules.</li>
 <li><b>Notifications</b> — to warn you about outages and schedule changes.</li>
@@ -169,16 +178,16 @@ ul{padding-left:22px}
 </ul>
 <p>The app does not request location, camera, microphone, contacts or file access.</p>
 
-<h2>6. Ads and analytics</h2>
+<h2>7. Ads and analytics</h2>
 <p>The app currently shows no ads and uses no analytics or third-party trackers. If this changes, we will update this policy before releasing that version.</p>
 
-<h2>7. Children</h2>
+<h2>8. Children</h2>
 <p>The app is not directed at children and does not knowingly collect their personal data.</p>
 
-<h2>8. Disclaimer</h2>
+<h2>9. Disclaimer</h2>
 <p>“Lampochka” is an unofficial app, not affiliated with DTEK or any grid operator. Schedules may be delayed or differ from reality; check the operator’s official website before making important decisions.</p>
 
-<h2>9. Changes and contact</h2>
+<h2>10. Changes and contact</h2>
 <p>Changes to this policy will be posted on this page with an updated date. Questions and data requests: <a href="mailto:rvparmy2024@gmail.com">rvparmy2024@gmail.com</a>.</p>
 </section>
 </main>
