@@ -3,7 +3,7 @@
 Trouble: our collector could not read a region for 30 minutes; outage-data-ua (the source of five regions) published nothing
 for 40 minutes; a region has no schedule for today for 3 hours (with no picture of it either). A problem counts from when
 it was first seen (kept in _health.json), so a short hiccup does not raise an alarm.
-Writes problems.md (empty when all is well) for the workflow, which opens or closes a GitHub issue from it.
+Writes problems.md into the current folder (empty when all is well) for the workflow, which opens or closes a GitHub issue from it.
 
 Usage: python health.py OUT_DIR   (OUT_DIR = the regions folder that is about to be published)
 """
@@ -88,7 +88,7 @@ def main(out: Path) -> int:
         if kind == "oud" or now - since >= WAIT[kind]:
             lines.append(f"- **{NAMES.get(region, region)}** — {v['text']} (с {since.astimezone(KYIV):%d.%m %H:%M} по Киеву)")
     (out / "_health.json").write_text(json.dumps(health, ensure_ascii=False, indent=1), encoding="utf-8")
-    (out.parent / "problems.md").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    Path("problems.md").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     print("\n".join(lines) or "все области в порядке")
     return 0
 
