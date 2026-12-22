@@ -28,6 +28,12 @@ from ua_outages.http import new_session
 from ua_outages.models import EMERGENCY
 from ua_outages.providers.base import AddressSource, NotApplied
 from ua_outages.registry import operator
+from ua_outages.providers import mykolaiv as _mykolaiv
+
+# Mykolaivoblenergo added the status POSSIBLE_OUTAGE («Відключення можливе», light yellow on off.energy.mk.ua) in 12.2026.
+# The library does not know it yet and drops every group of the day, so the region showed no schedule at all.
+# It is a possible outage, like PROBABLY_OFF: the third field of an Outage, "maybe".
+_mykolaiv.TYPES.setdefault("POSSIBLE_OUTAGE", True)
 
 USER_AGENT = "de-svitlo-collector/1.0 (+https://github.com/Redsnow09/blacksea-apps)"
 
