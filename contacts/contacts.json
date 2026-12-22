@@ -1,0 +1,272 @@
+{
+ "v": 2,
+ "updated": "2026-12-22",
+ "ops": {
+  "cek": {
+   "n": "Центральна енергетична компанія (ЦЕК)",
+   "free": "0800300015",
+   "city": "0567362530",
+   "mob": [
+    "0675413078",
+    "0675606790",
+    "0504118235"
+   ],
+   "mail": "call_center@cek.dp.ua",
+   "ap": "https://cek.dp.ua/index.php/cpojivaham/informatsiino-konsultatsiinyi-tsentr-ikts.html",
+   "web": "https://cek.dp.ua/"
+  },
+  "kyiv": {
+   "n": "ДТЕК Київські електромережі",
+   "free": "0800501588",
+   "city": "1588",
+   "mob": [
+    "0442021588",
+    "0672021588",
+    "0502021588",
+    "0732021588"
+   ],
+   "chat": "https://www.dtek-kem.com.ua/ua/chatbot",
+   "tg": "DTEKKyivskielectromerezhibot",
+   "vb": "dtekkyivskielectromerezhi",
+   "web": "https://www.dtek-kem.com.ua/ua/contacts",
+   "mail": "kem@dtek.com",
+   "ap": "https://www.dtek-kem.com.ua/ua/icc"
+  },
+  "kyiv-region": {
+   "n": "ДТЕК Київські регіональні електромережі",
+   "free": "0800400740",
+   "city": "0444590740",
+   "mob": [
+    "0674957040",
+    "0994957040",
+    "0934957040"
+   ],
+   "chat": "https://www.dtek-krem.com.ua/ua/chatbot",
+   "web": "https://www.dtek-krem.com.ua/ua/contacts",
+   "tg": "DTEKKyivRegionElektromerezhiBot",
+   "vb": "dtekkyivregionelektromerezhi",
+   "mail": "krem@dtek.com",
+   "ap": "https://www.dtek-krem.com.ua/ua/icc"
+  },
+  "dnipro": {
+   "n": "ДТЕК Дніпровські електромережі",
+   "free": "0800301497",
+   "city": "0567909900",
+   "mob": [
+    "0667909900",
+    "0677909900",
+    "0637909900"
+   ],
+   "chat": "https://www.dtek-dnem.com.ua/ua/chatbot",
+   "tg": "DTEKDniprovskiElektromerezhiBot",
+   "vb": "dtekdniprovskielektromerezhi",
+   "web": "https://www.dtek-dnem.com.ua/ua/contacts",
+   "mail": "dnem@dtek.com",
+   "ap": "https://www.dtek-dnem.com.ua/ua/icc"
+  },
+  "odesa": {
+   "n": "ДТЕК Одеські електромережі",
+   "free": "0800409090",
+   "city": "0487059090",
+   "mob": [
+    "0687509090",
+    "0957509090",
+    "0737509090"
+   ],
+   "chat": "https://www.dtek-oem.com.ua/ua/chatbot",
+   "tg": "DTEKOdeskiElektromerezhiBot",
+   "vb": "dtekodeskielektromerezhi",
+   "web": "https://www.dtek-oem.com.ua/ua/contacts",
+   "mail": "oem@dtek.com",
+   "ap": "https://www.dtek-oem.com.ua/ua/icc"
+  },
+  "poltava": {
+   "n": "Полтаваобленерго",
+   "free": "0800205035",
+   "mob": [
+    "0972020207",
+    "0503059910",
+    "0931702533"
+   ],
+   "tg": "PltOblEnergo_bot",
+   "vb": "pltoblenergobot",
+   "web": "https://www.poe.pl.ua/",
+   "mail": "kanc01@poe.pl.ua",
+   "ap": "https://www.poe.pl.ua/about/tsentr-rozhliadu-skarh/"
+  },
+  "volyn": {
+   "n": "Волиньобленерго",
+   "free": "0800210131",
+   "tg": "EnergyVolynBot",
+   "vb": "botvoe",
+   "web": "https://energy.volyn.ua/kontakty/",
+   "city": "0332784848",
+   "mob": [
+    "0684784848",
+    "0954784848"
+   ],
+   "mail": "crs@energy.volyn.ua",
+   "ap": "https://energy.volyn.ua/kontakty/crs/"
+  },
+  "zhytomyr": {
+   "n": "Житомиробленерго",
+   "free": "0800309282",
+   "city": "0412559282",
+   "mob": [
+    "0671559282",
+    "0956559282"
+   ],
+   "tg": "zhtoebot",
+   "vb": "zhitomirenergo",
+   "web": "https://www.ztoe.com.ua/message-call.php",
+   "mail": "call1@co.ztoe.com.ua"
+  },
+  "zakarpattia": {
+   "n": "Закарпаттяобленерго",
+   "free": "0800501620",
+   "tg": "zakarpatenergybot",
+   "web": "https://zakarpat.energy/",
+   "mail": "kanc@zakarpat.energy",
+   "form": "https://zakarpat.energy/customers/complaint_center/"
+  },
+  "zaporizhzhia": {
+   "n": "Запоріжжяобленерго",
+   "free": "0800304502",
+   "tg": "esozoebot",
+   "web": "https://www.zoe.com.ua/",
+   "mail": "kanc@zoe.com.ua",
+   "form": "https://www.zoe.com.ua/%D1%84%D0%BE%D1%80%D0%BC%D0%B0-%D0%B7%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%BD%D1%8C%D0%BE%D0%B3%D0%BE-%D0%B7%D0%B2%D1%8F%D0%B7%D0%BA%D1%83/"
+  },
+  "ivano-frankivsk": {
+   "n": "Прикарпаттяобленерго",
+   "free": "0800504020",
+   "tg": "oeifuabot",
+   "vb": "oeifuabot",
+   "web": "https://www.oe.if.ua/",
+   "mail": "crs@oe.if.ua",
+   "ap": "https://oe.if.ua/uk/info_page/67c8df4c6041d27b6ff4f4a6"
+  },
+  "kirovohrad": {
+   "n": "Кіровоградобленерго",
+   "free": "0800501148",
+   "mob": [
+    "0504888063",
+    "0675211570"
+   ],
+   "tg": "kirovogradoblenergobot",
+   "web": "https://kiroe.com.ua/",
+   "mail": "call-center@kiroe.com.ua",
+   "form": "https://kiroe.com.ua/complaints-center"
+  },
+  "lviv": {
+   "n": "Львівобленерго",
+   "free": "0800301568",
+   "city": "0322907568",
+   "mob": [
+    "0673331568",
+    "0504601568",
+    "0931701568"
+   ],
+   "tg": "loeserviceBot",
+   "vb": "loebot",
+   "web": "https://loe.lviv.ua/",
+   "mail": "kc@loe.lviv.ua",
+   "ap": "https://loe.lviv.ua/page/qa2"
+  },
+  "mykolaiv": {
+   "n": "Миколаївобленерго",
+   "free": "0800306001",
+   "tg": "mykolaivoblenergo_bot",
+   "vb": "mykolaivoblenergo_bot",
+   "web": "https://www.energy.mk.ua/",
+   "mob": [
+    "0676904009",
+    "0931703079",
+    "0992530661"
+   ],
+   "mail": "cpc@energy.mk.ua",
+   "ap": "https://www.energy.mk.ua/czentr-rozglyadu-skarg/"
+  },
+  "rivne": {
+   "n": "Рівнеобленерго",
+   "city": "0362694555",
+   "mob": [
+    "0676204411",
+    "0504904411"
+   ],
+   "vb": "rivneoblenergo",
+   "web": "https://www.roe.vsei.ua/",
+   "mail": "crs@roe.vsei.ua",
+   "form": "https://www.roe.vsei.ua/feedback"
+  },
+  "sumy": {
+   "n": "Сумиобленерго",
+   "free": "0800300247",
+   "city": "0542659659",
+   "web": "https://www.soe.com.ua/",
+   "mail": "call_center@soe.com.ua",
+   "form": "https://www.soe.com.ua/consumers/complaints-center/complaint-or-request"
+  },
+  "kharkiv": {
+   "n": "Харківобленерго",
+   "free": "0800508413",
+   "tg": "Kooz2bot",
+   "vb": "kharkivoblenergobot",
+   "web": "https://oblenergo.kharkiv.ua/",
+   "city": "0573424413",
+   "mob": [
+    "0672340413",
+    "0630540413",
+    "0500540413"
+   ],
+   "mail": "kanc@khoe.com.ua"
+  },
+  "khmelnytskyi": {
+   "n": "Хмельницькобленерго",
+   "free": "0800505062",
+   "mob": [
+    "0670105062",
+    "0500105062"
+   ],
+   "tg": "khmenergobot",
+   "vb": "khmenergo",
+   "web": "https://hoe.com.ua/",
+   "mail": "kanc@hoe.com.ua",
+   "form": "https://hoe.com.ua/feedback"
+  },
+  "cherkasy": {
+   "n": "Черкасиобленерго",
+   "free": "0800501328",
+   "city": "0472338787",
+   "mob": [
+    "0931704057",
+    "0504348787"
+   ],
+   "tg": "Cherkasyoblenergo_bot",
+   "vb": "cherkasyoblenergo",
+   "web": "https://www.cherkasyoblenergo.com/",
+   "mail": "crs@cherkasyoblenergo.com",
+   "ap": "https://www.cherkasyoblenergo.com/centr-skarg-1?lang=uk"
+  },
+  "chernivtsi": {
+   "n": "Чернівціобленерго",
+   "city": "0372584980",
+   "mob": [
+    "0992309900",
+    "0672309900"
+   ],
+   "tg": "oecvua_bot",
+   "web": "https://oblenergo.cv.ua/contacts/",
+   "mail": "kanc@oe.cv.ua"
+  },
+  "chernihiv": {
+   "n": "Чернігівобленерго",
+   "free": "0800210310",
+   "tg": "ChernigivOEbot",
+   "vb": "chernigivoblenergo",
+   "web": "https://chernihivoblenergo.com.ua/company/contacts",
+   "mail": "consul@energy.cn.ua",
+   "form": "https://chernihivoblenergo.com.ua/feedback_new"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+name: contacts
+# Weekly: are the operators' links, bots and mail in contacts/contacts.json still alive? One issue «Сбой контактов» while not.
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+  push:
+    paths: ["contacts/contacts.json"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python collector/contacts_check.py contacts/contacts.json ../problems.md
+      - name: Signal
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          open=$(gh issue list --state open --search "in:title Сбой контактов" --json number --jq '.[0].number')
+          if [ -s ../problems.md ]; then
+            { echo "Еженедельная проверка контактов облэнерго (collector/contacts_check.py):"; echo; cat ../problems.md; echo; echo "Исправить в contacts/contacts.json — приложение подхватит само. Задача закроется после исправления."; } > ../body.md
+            if [ -z "$open" ]; then gh issue create --title "Сбой контактов облэнерго" --body-file ../body.md; else gh issue edit "$open" --body-file ../body.md; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Все контакты снова в порядке."
+          fi
