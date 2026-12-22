@@ -23,6 +23,8 @@ except Exception:  # noqa: BLE001  (Windows without tzdata: winter time is enoug
     KYIV = timezone(timedelta(hours=2))
 OUD = "https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/{}.json"
 OUD_REGIONS = ("kyiv", "kyiv-region", "dnipro", "odesa", "poltava")
+#: Read by the phone itself (their sites answer only Ukrainian connections): the collector keeps only a placeholder.
+PHONE_ONLY = ("chernivtsi", "zaporizhzhia")
 NAMES = {"kyiv": "Київ", "kyiv-region": "Київська", "dnipro": "Дніпропетровська", "odesa": "Одеська", "poltava": "Полтавська",
          "lviv": "Львівська", "mykolaiv": "Миколаївська", "ivano-frankivsk": "Івано-Франківська", "rivne": "Рівненська",
          "cherkasy": "Черкаська", "kharkiv": "Харківська", "kirovohrad": "Кіровоградська", "khmelnytskyi": "Хмельницька",
@@ -58,7 +60,7 @@ def main(out: Path) -> int:
         pass
     seen: dict[str, dict] = {}
     for f in sorted(out.glob("*.json")):
-        if f.name.startswith("_"):
+        if f.name.startswith("_") or f.stem in PHONE_ONLY:
             continue
         for kind, text in check(json.loads(f.read_text(encoding="utf-8")), now):
             seen[f"{f.stem}:{kind}"] = {"text": text}
