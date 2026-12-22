@@ -1,0 +1,17 @@
+# «Свет есть / нет» for the Lampochka app. Publish: npx wrangler deploy. Votes live in one Durable Object per region (SQLite, free plan).
+name = "lampochka-poll"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "POLL"
+class_name = "Poll"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Poll"]
+
+[observability]
+enabled = true

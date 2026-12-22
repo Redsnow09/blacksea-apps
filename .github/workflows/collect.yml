@@ -36,6 +36,8 @@ jobs:
           cache-dependency-path: site/collector/requirements.txt
       - run: pip install -r site/collector/requirements.txt
       - run: python site/collector/collect.py out/regions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}

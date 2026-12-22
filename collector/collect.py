@@ -159,6 +159,23 @@ def build(region: str, results, previous: dict | None) -> dict:
     return doc
 
 
+def oud_alive(out: Path) -> str:
+    """outage-data-ua rewrites a region's file only when its schedule changes, so the app cannot tell an unchanged schedule
+    from a stopped project. _oud.json says when that project last published anything; the app trusts its files while it does."""
+    import urllib.request
+    req = urllib.request.Request("https://api.github.com/repos/uapowerguardkit/outage-data-ua/commits?per_page=1",
+                                 headers={"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json",
+                                          **({"Authorization": "Bearer " + os.environ["GH_TOKEN"]} if os.environ.get("GH_TOKEN") else {})})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            last = json.load(r)[0]["commit"]["committer"]["date"]
+    except Exception as e:  # keep the previous file: the app then sees an older time and warns in time
+        return f"| _oud | FAIL | | {e} |"
+    now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+    (out / "_oud.json").write_text(json.dumps({"lastCommit": last, "checked": now}), encoding="utf-8")
+    return f"| _oud | ok | last commit {last} | |"
+
+
 async def main(out: Path) -> int:
     out.mkdir(parents=True, exist_ok=True)
     report = []
@@ -181,6 +198,7 @@ async def main(out: Path) -> int:
         days = {k: len(v) for k, v in doc.get("fact", {}).get("data", {}).items()}
         report.append(f"| {region} | {'ok' if doc['lastUpdateStatus']['ok'] else 'FAIL'} | {days} | "
                       f"{doc['lastUpdateStatus'].get('message', '')} |")
+    report.append(oud_alive(out))
     table = "| region | status | groups per day | error |\n|---|---|---|---|\n" + "\n".join(report)
     print(table)
     if p := os.environ.get("GITHUB_STEP_SUMMARY"):
