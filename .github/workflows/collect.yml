@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: collect
@@ -38,6 +39,8 @@ jobs:
       - run: python site/collector/collect.py out/regions
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Health
+        run: python site/collector/health.py out/regions
       - name: Publish
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -54,3 +57,16 @@ jobs:
           git add -A
           git commit -q -m "Schedules $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+      - name: Signal
+        # One issue «Сбой данных» while there is trouble: GitHub mails the owner when it opens and when it closes.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd site
+          open=$(gh issue list --state open --search "in:title Сбой данных" --json number --jq '.[0].number')
+          if [ -s ../problems.md ]; then
+            { echo "Проблемы с графиками (проверка каждые 10 минут, collector/health.py):"; echo; cat ../problems.md; echo; echo "Задача закроется сама, когда всё починится."; } > ../body.md
+            if [ -z "$open" ]; then gh issue create --title "Сбой данных: графики" --body-file ../body.md; else gh issue edit "$open" --body-file ../body.md; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Все области снова в порядке."
+          fi
