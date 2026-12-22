@@ -54,7 +54,7 @@ def shape(ops: dict) -> list[str]:
 def link(url: str) -> tuple[str, str]:
     """('ok'|'dead'|'unknown', detail)."""
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15) as r:
             return "ok", str(r.status)
     except urllib.error.HTTPError as e:
         return ("dead" if e.code in (404, 410) else "unknown"), f"HTTP {e.code}"
