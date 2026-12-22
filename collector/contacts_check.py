@@ -76,13 +76,19 @@ def bot(name: str) -> bool | None:
 
 
 def mx(domain: str) -> bool | None:
-    try:
-        req = urllib.request.Request(f"https://dns.google/resolve?name={domain}&type=MX", headers=UA)
-        with urllib.request.urlopen(req, timeout=20) as r:
-            d = json.load(r)
-        return d.get("Status") == 0 and any(a.get("type") == 15 for a in d.get("Answer", []))
-    except Exception:  # noqa: BLE001
-        return None
+    """False only when the domain does not exist (asked of two resolvers); a hiccup is never a dead address."""
+    answers = []
+    for url in (f"https://dns.google/resolve?name={domain}&type=MX", f"https://cloudflare-dns.com/dns-query?name={domain}&type=MX"):
+        try:
+            req = urllib.request.Request(url, headers={**UA, "Accept": "application/dns-json"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                d = json.load(r)
+            if d.get("Status") == 0 and d.get("Answer"):
+                return True
+            answers.append(d.get("Status"))
+        except Exception:  # noqa: BLE001
+            answers.append(None)
+    return False if answers == [3, 3] else None
 
 
 def main(path: Path, out: Path) -> int:
