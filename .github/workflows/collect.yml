@@ -41,6 +41,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Health
         run: python site/collector/health.py out/regions
+      - name: Push
+        # Before Publish: phones hear of a change at once, with the schedule inside the message (collector/push.py)
+        continue-on-error: true
+        run: python site/collector/push.py out/regions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FCM_KEY: ${{ secrets.FCM_KEY }}
       - name: Publish
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
