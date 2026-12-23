@@ -18,3 +18,4 @@ jobs:
           REGION: ${{ inputs.region }}
           GROUP: ${{ inputs.group }}
           FCM_KEY: ${{ secrets.FCM_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
