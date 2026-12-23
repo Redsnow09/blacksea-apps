@@ -1,0 +1,20 @@
+name: push-test
+# By hand only: one test signal to a region and group (collector/push_test.py).
+on:
+  workflow_dispatch:
+    inputs:
+      region: { required: true, default: "kharkiv" }
+      group: { required: true, default: "GPV1.1" }
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 collector/push_test.py "$REGION" "$GROUP"
+        env:
+          REGION: ${{ inputs.region }}
+          GROUP: ${{ inputs.group }}
+          FCM_KEY: ${{ secrets.FCM_KEY }}
