@@ -1,0 +1,18 @@
+name: push-update
+# By hand only: "important update" to every phone with an older version (collector/push_update.py).
+on:
+  workflow_dispatch:
+    inputs:
+      min: { description: "Oldest good version code", required: true }
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 collector/push_update.py "$MIN"
+        env:
+          MIN: ${{ inputs.min }}
+          FCM_KEY: ${{ secrets.FCM_KEY }}
