@@ -47,7 +47,7 @@ jobs:
         run: |
           cd out
           cat > README.md <<'EOF'
-          Power outage schedules by region, collected every 10 minutes from the operators' own sites
+          Power outage schedules by region, collected every 5 minutes from the operators' own sites
           by collector/collect.py on the main branch, with the open library ua_outages
           (https://github.com/fastiuk/ukraine-energy-monitor, MIT licence).
           EOF
@@ -56,7 +56,12 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -A
           git commit -q -m "Schedules $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+          # GitHub refuses a push now and then (2 of 60 runs on 22.12.2026): try again instead of losing the whole round
+          for i in 1 2 3 4; do
+            if git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1
       - name: Signal
         # One issue «Сбой данных» while there is trouble: GitHub mails the owner when it opens and when it closes.
         env:
@@ -65,7 +70,7 @@ jobs:
           cd site
           open=$(gh issue list --state open --search "in:title Сбой данных" --json number --jq '.[0].number')
           if [ -s ../problems.md ]; then
-            { echo "Проблемы с графиками (проверка каждые 10 минут, collector/health.py):"; echo; cat ../problems.md; echo; echo "Задача закроется сама, когда всё починится."; } > ../body.md
+            { echo "Проблемы с графиками (проверка каждые 5 минут, collector/health.py):"; echo; cat ../problems.md; echo; echo "Задача закроется сама, когда всё починится."; } > ../body.md
             if [ -z "$open" ]; then gh issue create --title "Сбой данных: графики" --body-file ../body.md; else gh issue edit "$open" --body-file ../body.md; fi
           elif [ -n "$open" ]; then
             gh issue close "$open" --comment "Все области снова в порядке."
