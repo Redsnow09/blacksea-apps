@@ -41,10 +41,35 @@ export class Poll extends DurableObject {
   }
 }
 
+/* Second address of the schedule files, for phones that cannot reach GitHub: GET /r/own/<region>.json or /r/oud/<region>.json.
+   Fresh from GitHub when it answers (cached for a minute); otherwise the last good copy, kept in the Durable Object Files. */
+const SRC = { own: 'https://raw.githubusercontent.com/Redsnow09/blacksea-apps/data/regions/', oud: 'https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/' };
+export class Files extends DurableObject {
+  constructor(ctx, env) { super(ctx, env); this.sql = ctx.storage.sql; this.sql.exec('CREATE TABLE IF NOT EXISTS f (k TEXT PRIMARY KEY, body TEXT NOT NULL, t INTEGER NOT NULL)') }
+  put(k, body) { this.sql.exec('INSERT INTO f (k, body, t) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET body=excluded.body, t=excluded.t', k, body, Date.now()) }
+  get(k) { const r = [...this.sql.exec('SELECT body, t FROM f WHERE k=?', k)][0]; return r ? { body: r.body, t: r.t } : null }
+}
+async function mirror(u, env, ctx) {
+  const m = u.pathname.match(/^\/r\/(own|oud)\/([a-z_-]{2,24})\.json$/);
+  if (!m) return J({ error: 'not found' }, 404);
+  const k = m[1] + '/' + m[2], store = env.FILES.get(env.FILES.idFromName('files'));
+  try {
+    const r = await fetch(SRC[m[1]] + m[2] + '.json', { cf: { cacheTtl: 60, cacheEverything: true }, headers: { 'user-agent': 'lampochka-mirror' } });
+    if (r.ok) {
+      const body = await r.text();
+      if (body.startsWith('{')) { ctx.waitUntil(store.put(k, body)); return new Response(body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60', 'x-from': 'github' } }) }
+    }
+  } catch (e) { /* GitHub did not answer: the last copy below */ }
+  const last = await store.get(k);
+  if (!last) return J({ error: 'unavailable' }, 502);
+  return new Response(last.body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-from': 'copy', 'x-copy-age': String(Math.round((Date.now() - last.t) / 1000)) } });
+}
+
 const ckey = (u, r, g, k) => new Request(u.origin + '/t?r=' + encodeURIComponent(r) + '&g=' + encodeURIComponent(g) + '&k=' + encodeURIComponent(k));
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
+    if (req.method === 'GET' && u.pathname.startsWith('/r/')) return mirror(u, env, ctx);
     if (req.method === 'GET' && u.pathname === '/t') {
       const r = u.searchParams.get('r') || '', g = u.searchParams.get('g') || '', k = u.searchParams.get('k') || '';
       if (!REG.has(r) || !g || !ok(g, 60) || !k || !ok(k, 80)) return J({ error: 'bad' }, 400);

@@ -9,9 +9,17 @@ preview_urls = false
 name = "POLL"
 class_name = "Poll"
 
+[[durable_objects.bindings]]
+name = "FILES"
+class_name = "Files"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Poll"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Files"]
 
 [observability]
 enabled = true
