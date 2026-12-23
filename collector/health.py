@@ -1,6 +1,6 @@
 """Checks the published schedules every run and says which regions are in trouble, so a person hears of it in time.
 
-Trouble: our collector could not read a region for 30 minutes; outage-data-ua (the source of five regions) published nothing
+Trouble: our collector could not read a region for 30 minutes (3 hours for FLAKY ones); outage-data-ua (the source of five regions) published nothing
 for 40 minutes; a region has no schedule for today for 3 hours (with no picture of it either). A problem counts from when
 it was first seen (kept in _health.json), so a short hiccup does not raise an alarm.
 Writes problems.md into the current folder (empty when all is well) for the workflow, which opens or closes a GitHub issue from it.
@@ -30,6 +30,8 @@ NAMES = {"kyiv": "Київ", "kyiv-region": "Київська", "dnipro": "Дн�
          "cherkasy": "Черкаська", "kharkiv": "Харківська", "kirovohrad": "Кіровоградська", "khmelnytskyi": "Хмельницька",
          "chernihiv": "Чернігівська", "sumy": "Сумська", "volyn": "Волинська", "zakarpattia": "Закарпатська", "zhytomyr": "Житомирська"}
 WAIT = {"fail": timedelta(minutes=30), "oud": timedelta(minutes=40), "empty": timedelta(hours=3)}
+#: Sites that often time out from abroad, where this collector runs; the app (1.3+) reads them itself meanwhile.
+FLAKY = {"zhytomyr": timedelta(hours=3)}
 
 
 def ts(s: str | None) -> datetime | None:
@@ -85,7 +87,7 @@ def main(out: Path) -> int:
         since = ts((prev.get(key) or {}).get("since")) or now
         health[key] = {"text": v["text"], "since": since.isoformat()}
         region, kind = key.split(":")
-        if kind == "oud" or now - since >= WAIT[kind]:
+        if kind == "oud" or now - since >= (FLAKY.get(region, WAIT[kind]) if kind == "fail" else WAIT[kind]):
             lines.append(f"- **{NAMES.get(region, region)}** — {v['text']} (с {since.astimezone(KYIV):%d.%m %H:%M} по Киеву)")
     (out / "_health.json").write_text(json.dumps(health, ensure_ascii=False, indent=1), encoding="utf-8")
     Path("problems.md").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
