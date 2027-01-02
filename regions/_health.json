@@ -1,0 +1,30 @@
+{
+ "ivano-frankivsk:empty": {
+  "text": "нет графика на сегодня",
+  "since": "2026-12-23T22:01:46.843434+00:00"
+ },
+ "khmelnytskyi:empty": {
+  "text": "нет графика на сегодня",
+  "since": "2026-12-30T22:01:48.060437+00:00"
+ },
+ "lviv:empty": {
+  "text": "нет графика на сегодня",
+  "since": "2026-12-23T22:01:46.843434+00:00"
+ },
+ "rivne:empty": {
+  "text": "нет графика на сегодня",
+  "since": "2026-12-23T22:01:46.843434+00:00"
+ },
+ "zakarpattia:empty": {
+  "text": "нет графика на сегодня",
+  "since": "2026-12-23T22:01:46.843434+00:00"
+ },
+ "zhytomyr:fail": {
+  "text": "не читается: Zhytomyr: FetchError: GET https://www.ztoe.com.ua/unhooking-search.php: TimeoutError()",
+  "since": "2027-01-02T20:36:46.049759+00:00"
+ },
+ "odesa:empty": {
+  "text": "нет графика на сегодня (outage-data-ua)",
+  "since": "2026-12-30T22:01:48.060437+00:00"
+ }
+}
